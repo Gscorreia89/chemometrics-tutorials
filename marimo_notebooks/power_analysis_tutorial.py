@@ -42,7 +42,7 @@ def _(mo):
 
     **Mass univariate analysis as shown in the "Univariate Analysis" notebook:** Estimate the power to identify all variables whose mean is different between controls and cases, conditional on sample size, effect size, $\alpha$, class size imbalance and multiple testing correction method employed.
 
-    **PLS-DA models**: Determine how sample size, effect size, ammount of variables affected (size of the metabolic signature) and class imbalance affect the classification performance for a PLS-DA model.
+    **PLS-DA models**: Determine how sample size, effect size, number of variables affected (size of the metabolic signature) and class imbalance affect the classification performance for a PLS-DA model.
     """)
 
 
@@ -162,7 +162,7 @@ def _(mo):
        ```
        Y_continuous = numpy.array([23.4, 24, 0.3, -1.23], dtype='float')
        ```
-    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labeled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
+    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labelled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
 
        In the example above, we used the *pandas* [Categorical](https://pandas.pydata.org/pandas-docs/stable/user_guide/categorical.html) datatype to handle the conversion of the original numerical values (1, 2) to the required (0, 1) labels. After converting a column to a `Categorical` datatype, the `.codes` attribute returns a vector with the same length of the original Y, but where each value is replaced by their integer (`int`) code. The correspondence between code and category can be inspected with the `categories` attribute. The order of the labels in `.codes` is the same as the order of the `categories` attribute (i.e. 0 is the first element in `categories`, 1 the second and so on).
        ```
@@ -242,19 +242,19 @@ def _(mo):
     mo.md(r"""
     ## 1) Univariate analysis
 
-    In the next cells, an implementation of the simulation-based method described in [Blaise et al.](https://pubmed.ncbi.nlm.nih.gov/27116637/) is used to perform power calculations and sample size determination for a 2-group case-control study design, analysed with the univariate analysis scheme shown in the "Univariate Analysis" notebook. Power calculations are helpful to benchmark and explore the limitations of the study design and data analysis strategy used, and assist in the planing of a validation study.
+    In the next cells, an implementation of the simulation-based method described in [Blaise et al.](https://pubmed.ncbi.nlm.nih.gov/27116637/) is used to perform power calculations and sample size determination for a 2-group case-control study design, analysed with the univariate analysis scheme shown in the "Univariate Analysis" notebook. Power calculations are helpful to benchmark and explore the limitations of the study design and data analysis strategy used, and assist in the planning of a validation study.
 
     The method used here for power calculations in a mass univariate analysis setting contains the following steps:
 
      **1) Estimate a generative model for the metabolic profile data:** A log-normal distribution is fitted to each variable, and the empirical covariance matrix estimated from the data. These can be used to generate an arbitrary number of simulated "fake" samples, with distributional characteristics and correlation structure similar to the original data.
 
-     **2) Introduce an artificial difference between cases and controls:** Using the generative model fitted in step 1, generate a series of artificial samples and randomly assign them to the case or control groups. To simulate class imbalance, `class_balance=` can be set to any value between 0 and 1.  Then, introduce a difference between the two groups by adding to the case group a value with a magnitude set by the user in the `effect_size=` argument. The effect size magnitude is parametrized using the *Cohen's d* measure $d = \frac{\mu_{cases} - \mu_{controls}}{\sigma_{pooled}}$.
+     **2) Introduce an artificial difference between cases and controls:** Using the generative model fitted in step 1, generate a series of artificial samples and randomly assign them to the case or control groups. To simulate class imbalance, `class_balance=` can be set to any value between 0 and 1.  Then, introduce a difference between the two groups by adding to the case group a value with a magnitude set by the user in the `effect_size=` argument. The effect size magnitude is parametrised using the *Cohen's d* measure $d = \frac{\mu_{cases} - \mu_{controls}}{\sigma_{pooled}}$.
 
-    If `modification_type` is "correlation" (the default), all variables whose correlation with the variables to be modified has an absolute value equal or higher than `weight_threshold` are modified as well. This option can be used to more realistically represent the expected patterns of change for a metabolic profiling dataset (e.g., all high resolution points corresponding to an NMR resonance are changed together).
+    If `modification_type` is "correlation" (the default), all variables whose correlation with the variables to be modified has an absolute value equal to or higher than `weight_threshold` are modified as well. This option can be used to more realistically represent the expected patterns of change for a metabolic profiling dataset (e.g., all high resolution points corresponding to an NMR resonance are changed together).
 
      **3) Analyse the data using the statistical analysis and score the results:** Apply the statistical analysis procedure to be benchmarked (in this case, a one-way ANOVA test, which in this context is equivalent to the regression model used in the "Univariate Analysis" notebook) and estimate the differences between case and control and the corresponding one-way ANOVA *p-values*. The ANOVA test is applied to all variables in the metabolic matrix. The obtained *p-values* or *q-values* and the selected $\alpha$ rejection cut-off are used to score variables as "hits", if p-value or q-value < $\alpha$, or otherwise "non-hits". Together with the information of which variables were modified in step 2, the results are assigned as true positives (TP), false positives (FP), true negatives (TN) or false negatives (FN). The TP/FP/TN/FN counts are then used to estimate a series of metrics, such as the True Positive Rate (= statistical power) or False Discovery Rate.
 
-     **4) Repeat the process multiple times and average results over all iterations:** The previous steps are repeated multiple times (set by the `n_repeats=` parameter; higher values improve the precision of the estimates) and the results averaged accross the repeats to obtain monte-carlo estimates for power and all other metrics estimated in step 3.
+     **4) Repeat the process multiple times and average results over all iterations:** The previous steps are repeated multiple times (set by the `n_repeats=` parameter; higher values improve the precision of the estimates) and the results averaged across the repeats to obtain Monte Carlo estimates for power and all other metrics estimated in step 3.
     """)
 
 
@@ -312,7 +312,7 @@ def _(mo):
 
     `sample_size`: List of sample sizes to test. Each value is the number of samples **per group**: with a balanced design, a sample size of 50 means 50 controls and 50 cases (100 samples in total).
 
-    `n_repeats`: Number of times to repeat the simulation. Higher number of repeats improve the precision of the estimates, but can significantly increase the run-time of the simulations.
+    `n_repeats`: Number of times to repeat the simulation. A higher number of repeats improves the precision of the estimates, but can significantly increase the run-time of the simulations.
 
     `alpha`: Significance level $\alpha$ used to reject null-hypotheses when applicable.
 
@@ -330,17 +330,17 @@ def _(mo):
 
     The following arguments are passed on to the simulation routine of each model:
 
-    `class_balance`: Proportion of cases in the entire dataset, use to model class imbalance. Default is 0.5.
+    `class_balance`: Proportion of cases in the entire dataset, used to model class imbalance. Default is 0.5.
 
     `multiple_testing_correction`: For the "ANOVA" model only. Multiple testing correction method to apply to the *p-values* ("fdr_by", "fdr_bh" or "bonferroni"). When set, the metrics are calculated both from the raw *p-values* and from the adjusted ones. Default is None (no correction).
 
-    `modification_type`: Type of modification to perform. Default is "correlation", where all the variables whose correlation with the variables passed to `variables_to_calculate` has an absolute value equal or higher than `weight_threshold` are also modified. The correlations are estimated automatically from the simulated data. Use `modification_type="specified"` to ignore the correlated variables, and modify only the variables requested.
+    `modification_type`: Type of modification to perform. Default is "correlation", where all the variables whose correlation with the variables passed to `variables_to_calculate` has an absolute value equal to or higher than `weight_threshold` are also modified. The correlations are estimated automatically from the simulated data. Use `modification_type="specified"` to ignore the correlated variables, and modify only the variables requested.
 
     If `modification_type="correlation_weighted"` is chosen, the variables to modify are selected as in the correlation case, but the effect size added to each variable is multiplied by its correlation with the variables in `variables_to_calculate`.
 
-    `weight_threshold`: Correlation threshold to decide wether or not a variable should be modified. Default is 0.8.
+    `weight_threshold`: Correlation threshold to decide whether or not a variable should be modified. Default is 0.8.
 
-    The *power_analysis* routine can be used in multiple ways. In the next cell, we use it to examine the power achieved over multiple effect and sample sizes combinations for a a single pre-specified variable.
+    The *power_analysis* routine can be used in multiple ways. In the next cell, we use it to examine the power achieved over multiple effect and sample size combinations for a single pre-specified variable.
     """)
 
 
@@ -360,7 +360,7 @@ def _(np, power_analysis, ppm, random_seed, simulated_data):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Use the *plot_metric_heatmap* to visualize the performance estimates for a given variable or "signature" (set of variables modified in tandem).
+    Use the *plot_metric_heatmap* to visualise the performance estimates for a given variable or "signature" (set of variables modified in tandem).
 
     The first argument passed to *plot_metric_heatmap* should be an output of the *power_analysis* function.
     `which_var` specifies which of the variables/signatures in that output to plot (0 for the first one).
@@ -456,9 +456,9 @@ def _(interactive_heatmap, power_simulation_1Var):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The `variables_to_calculate` argument can also accept a 2D array (i.e., np.array([[2, 43, 5], [2, 356, 247]])), where each row contains integers represeting the column index of variables to test.
+    The `variables_to_calculate` argument can also accept a 2D array (i.e., np.array([[2, 43, 5], [2, 356, 247]])), where each row contains integers representing the column index of variables to test.
 
-    In this case, all of the variables in each row of the array will be modified together. This option is usefull to assess the power to detect changes in entire signatures as oposed to a single variable only. In the cell below we apply this functionality to perform power calculations for the detection of the entire signature uncovered in the "Univariate Analysis" notebook.
+    In this case, all of the variables in each row of the array will be modified together. This option is useful to assess the power to detect changes in entire signatures as opposed to a single variable only. In the cell below we apply this functionality to perform power calculations for the detection of the entire signature uncovered in the "Univariate Analysis" notebook.
     """)
 
 
@@ -553,7 +553,7 @@ def _(mo):
 
      **1) Estimate a generative model for the metabolic profile data:** This step is performed in the same manner as in the univariate case.
 
-     **2) Introduce an artificial difference between cases and controls:** The effect size modification is also parametrized using the *Cohen's d* measure. However, to benchmark a PLS-DA model, the modifications are repeated for a training and and independent test sets.
+     **2) Introduce an artificial difference between cases and controls:** The effect size modification is also parametrised using the *Cohen's d* measure. However, to benchmark a PLS-DA model, the modifications are repeated for a training and an independent test set.
 
      **3) Analyse the data using the statistical analysis and score the results:** The PLS-DA model is fitted using only data from the training set. It is then used to classify the samples on the test set. The performance metrics for the PLS-DA simulation are calculated based on the test set samples classification results, and not on retrieval of modified variables.
 
@@ -602,7 +602,7 @@ def _(mo):
     mo.md(r"""
     For a PLS-DA multivariate model, the proportion of variables modified (size of the signature) also affects the performance of the method and its capacity to pick up the biological effect. Contrast the results below with the validation of the signature above. For similar effect and sample size combinations, with the same number of components, the power achieved is reduced when the size of the signature is smaller (5 variables, plus the variables correlated with them, which are also modified by default). For example, with 100 samples per group the full signature reaches a True Positive Rate of 80% for an effect size of approximately 0.15, while the 5 variable signature requires an effect size of approximately 0.35.
 
-    **Note**: In the PLS-DA simulations the metrics are calculated using the sample classification. Since a random classifier has a 50% chance of  picking the correct class on an balanced dataset, the lower expected null level for True Positive Rate/Power/Recall is 0.5 and not 0 as in the univariate case.
+    **Note**: In the PLS-DA simulations the metrics are calculated using the sample classification. Since a random classifier has a 50% chance of picking the correct class on a balanced dataset, the lower expected null level for True Positive Rate/Power/Recall is 0.5 and not 0 as in the univariate case.
     """)
 
 

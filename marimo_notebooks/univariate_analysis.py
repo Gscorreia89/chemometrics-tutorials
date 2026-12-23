@@ -34,19 +34,19 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    In this notebook we will perform a *univariate* analysis of the *C. elegans* dataset, as an alternative to the mulivariate PLS-DA analysis.
+    In this notebook we will perform a *univariate* analysis of the *C. elegans* dataset, as an alternative to the multivariate PLS-DA analysis.
 
     This analysis is comprised of the following steps:
 
-    1) For each signal in a given chemical shift position (ppm) we fit a linear regression model explaining variance in signal intensity based on a set of fixed covariates (age and genoytype). This model will be used to test for significant differences in signal intensity due between genotypes.
+    1) For each signal in a given chemical shift position (ppm) we fit a linear regression model explaining variance in signal intensity based on a set of fixed covariates (age and genotype). This model will be used to test for significant differences in signal intensity between genotypes.
 
     2) After obtaining the *p-values* and regression coefficient estimates from step 1), multiple testing correction is applied to control the number of false positives.
 
     3) As an extra step to assess robustness of findings, we also perform bootstrap resampling of the models fitted in 1), to obtain confidence intervals for the regression coefficients.
 
-    4) Visualization of the regions of the spectrum associated with each covariate of interest, using Manhattan and volcano plots, and of the signal intensities behind the strongest associations.
+    4) Visualisation of the regions of the spectrum associated with each covariate of interest, using Manhattan and volcano plots, and of the signal intensities behind the strongest associations.
 
-    In this examples we use linear regression to fit a model and then perform statistical hypothesis tests, but these analyses can be performed also by using *t-tests*, one-way and two-way ANOVA models directly, or even their non-parametric equivalent.
+    In this example we use linear regression to fit a model and then perform statistical hypothesis tests, but these analyses can be performed also by using *t-tests*, one-way and two-way ANOVA models directly, or even their non-parametric equivalent.
     """)
 
 
@@ -149,7 +149,7 @@ def _(mo):
        ```
        Y_continuous = numpy.array([23.4, 24, 0.3, -1.23], dtype='float')
        ```
-    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labeled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
+    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labelled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
 
        In the example above, we used the *pandas* [Categorical](https://pandas.pydata.org/pandas-docs/stable/user_guide/categorical.html) datatype to handle the conversion of the original numerical values (1, 2) to the required (0, 1) labels. After converting a column to a `Categorical` datatype, the `.codes` attribute returns a vector with the same length of the original Y, but where each value is replaced by their integer (`int`) code. The correspondence between code and category can be inspected with the `categories` attribute. The order of the labels in `.codes` is the same as the order of the `categories` attribute (i.e. 0 is the first element in `categories`, 1 the second and so on).
        ```
@@ -159,7 +159,7 @@ def _(mo):
        ```
        [get_dummies](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.get_dummies.html) is another helpful function to perform dummy (0-1) encoding of variables.
 
-    For the linear regression models, we will also generate a pandas DataFrame contaning the metabolic and class variables. This is done to take advantage of the more explicit `formula` synthax from the *statsmodels* package.
+    For the linear regression models, we will also generate a pandas DataFrame containing the metabolic and class variables. This is done to take advantage of the more explicit `formula` syntax from the *statsmodels* package.
     """)
 
 
@@ -219,7 +219,7 @@ def _(X_1, plt, ppm):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Linear regression modeling - effect of genotype
+    ## Linear regression modelling - effect of genotype
     """)
 
 
@@ -232,7 +232,7 @@ def _(mo):
 
     The results from this model should be comparable with a PLS-DA model regressing the genotype (Y) on the metabolic profile variables (X). Note how the $R^{2}Y$ in the PLS-DA model refers to how well the metabolic profile is able to predict genotype, while for the linear models $r^{2}$ measures how much of "metabolite" variability is explained by genotype.
 
-    In next cell we will iteratively fit the same regression model, Metabolite(y) ~ Genotype for each metabolic profile variable (a given point in the chemical shift *x-axis* in $\delta$ppm) value.
+    In the next cell we will iteratively fit the same regression model, Metabolite(y) ~ Genotype for each metabolic profile variable (a given point in the chemical shift *x-axis* in $\delta$ppm) value.
 
     For each model, we obtain the calculated $r^{2}$ (variance explained),
     regression coefficients ($\beta$) for each covariate (Genotype only for this first model) and the *p-value* of a two-tailed Wald test ($\beta$ significantly different from 0).
@@ -269,7 +269,7 @@ def _(dataset, np, smf):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Linear modeling per variable - with adjustment for age
+    ## Linear modelling per variable - with adjustment for age
     """)
 
 
@@ -279,7 +279,7 @@ def _(mo):
     Adjustment for other covariates and potential confounders can be easily incorporated in linear regression.
     In this case, genotype and age will be modelled together. The confounding variation caused by Age will be separated from the effect of genotype.
 
-    In next cell we will iteratively fit the same regression model, Metabolite(y) ~ Genotype + Age for each metabolic profile variable (ppm) value.
+    In the next cell we will iteratively fit the same regression model, Metabolite(y) ~ Genotype + Age for each metabolic profile variable (ppm) value.
 
     For each model, we obtain the calculated $r^{2}$ (variance explained),
     regression coefficients ($\beta$) for each covariate (Genotype and Age) and the *p-value* of a two-tailed Wald test ($\beta$ significantly different from 0).
@@ -288,7 +288,7 @@ def _(mo):
 
 @app.cell
 def _(dataset, np, smf):
-    # Generate lists to store the results for each varable. 
+    # Generate lists to store the results for each variable. 
     pval_gen = list()
     pval_age = list()
     # beta_gen = the values for the genotype regression coefficients
@@ -323,7 +323,7 @@ def _(dataset, np, smf):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Linear modeling per variable - genotype and age interaction
+    ## Linear modelling per variable - genotype and age interaction
     """)
 
 
@@ -367,9 +367,9 @@ def _(mo):
     In this example we use the Benjamini-Yekutieli procedure to control the false discovery
     rate (FDR) of the sequential univariate testing procedure, the proportion of "false discoveries" (false positives) in the metabolic signature uncovered (the set of positive results/rejected null hypotheses from the 8600 univariate tests).
 
-    Alternatively, Family-Wise error rate (FWER) correction methods, such as the Bonferroni correction can be used. These re-calibrate the significance threshold so that the FWER, the probability of having one or more false positives in the entirety of the analysis, is kept at a nominal $\alpha$ level (typically 0.05). FWER correction methods tend to be more stringent than FDR correction methods, but the concept of False discovery rate control is particularly suited for metabolic profiling analyses, because FDR control methods aims at controlling the general "quality" (proportion of false positives) of the uncovered signatures.
+    Alternatively, Family-Wise error rate (FWER) correction methods, such as the Bonferroni correction can be used. These re-calibrate the significance threshold so that the FWER, the probability of having one or more false positives in the entirety of the analysis, is kept at a nominal $\alpha$ level (typically 0.05). FWER correction methods tend to be more stringent than FDR correction methods, but the concept of False discovery rate control is particularly suited for metabolic profiling analyses, because FDR control methods aim at controlling the general "quality" (proportion of false positives) of the uncovered signatures.
 
-    **Note**: When using FWER adjustment, we use the original *p-values* and simply adjust the $\alpha$ significance level to meet the FWER requirements. The Benjamini-Hochberg and Benjamini-Yekutieli adjustment procedures return new quantities, a set of *q-values* (one per original *p-value*). This new *q-value* should be interpreted in the context of the entire signature, and it specifies the estimated false discovery rate if all features with a *q-value* smaller or equal than the cut-off are selected as hits. For example, setting a 0.05 cut-off implies that the obtained signature has an estimated false discovery rate of 5%.
+    **Note**: When using FWER adjustment, we use the original *p-values* and simply adjust the $\alpha$ significance level to meet the FWER requirements. The Benjamini-Hochberg and Benjamini-Yekutieli adjustment procedures return new quantities, a set of *q-values* (one per original *p-value*). This new *q-value* should be interpreted in the context of the entire signature, and it specifies the estimated false discovery rate if all features with a *q-value* smaller than or equal to the cut-off are selected as hits. For example, setting a 0.05 cut-off implies that the obtained signature has an estimated false discovery rate of 5%.
     """)
 
 
@@ -562,9 +562,9 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    In the multivariate modeling steps, cross-validation was used during model validation to obtain uncertainty estimates for the quality of the PLS model and its parameters.
+    In the multivariate modelling steps, cross-validation was used during model validation to obtain uncertainty estimates for the quality of the PLS model and its parameters.
 
-    In univariate analysis using linear regression or any other statistical test, jacknifing, bootstrapping and other cross-validation and resampling techniques can also be used to obtain confidence intervals for model parameters and statistics which do not rely on the distributional assumptions of the model (for example, normally distributed residuals with equal variance in all groups).
+    In univariate analysis using linear regression or any other statistical test, jackknifing, bootstrapping and other cross-validation and resampling techniques can also be used to obtain confidence intervals for model parameters and statistics which do not rely on the distributional assumptions of the model (for example, normally distributed residuals with equal variance in all groups).
 
     Here we use the non-parametric bootstrap of cases: the samples (rows of the dataset) are resampled with replacement to generate a new dataset of the same size, and the model is fitted again. Repeating this many times gives the *bootstrap distribution* of each regression coefficient. The 2.5 and 97.5 percentiles of this distribution are a 95% confidence interval for the coefficient (the *percentile* bootstrap interval).
     """)
@@ -647,14 +647,14 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Visualization of results
+    # Visualisation of results
     We can now assess the regression coefficients obtained for each factor and the *p-value* corresponding to the two-tailed Wald t-test of $\beta \neq 0$
     """)
 
 
 @app.cell
 def _(beta_gen, ci_gen_lower, ci_gen_upper, plt, ppm):
-    # Visualization of regression coefficients with their bootstrap 95% confidence intervals
+    # Visualisation of regression coefficients with their bootstrap 95% confidence intervals
     _fig, _ax = plt.subplots()
     _ax.plot(ppm, beta_gen, linewidth=0.8, label='$\\beta$ estimate')
     _ax.fill_between(ppm, ci_gen_lower, ci_gen_upper, alpha=0.3, color='red', label='Bootstrap 95% CI')
@@ -669,7 +669,7 @@ def _(beta_gen, ci_gen_lower, ci_gen_upper, plt, ppm):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    A Manhattan plot combines the regression coefficient estimate with the magnitude of the *q-value* (the *p-value* adjusted for multiple testing). The first (estimated $\beta$) is encoded on the colorscale, while the negative base 10 logarithm of the *q-value* multiplied by the sign of the regression coefficient is plotted in the y axis. The dashed lines mark the significance threshold.
+    A Manhattan plot combines the regression coefficient estimate with the magnitude of the *q-value* (the *p-value* adjusted for multiple testing). The first (estimated $\beta$) is encoded on the colourscale, while the negative base 10 logarithm of the *q-value* multiplied by the sign of the regression coefficient is plotted in the y axis. The dashed lines mark the significance threshold.
 
     The next cell defines a function to draw this plot.
     """)
@@ -684,8 +684,8 @@ def _(np, plt):
         # xvalues: position of each variable in the x axis (the ppm scale)
         if xvalues is None:
             xvalues = np.arange(qvalues.size)
-        # Symmetric colorscale centered at 0. The limit is set at the 99th percentile of the
-        # absolute coefficients, otherwise a few very intense peaks would dominate the colorscale
+        # Symmetric colourscale centred at 0. The limit is set at the 99th percentile of the
+        # absolute coefficients, otherwise a few very intense peaks would dominate the colourscale
         max_beta = np.percentile(np.abs(beta), 99)
 
         fig, ax = plt.subplots()
@@ -706,7 +706,7 @@ def _(np, plt):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The next figures contain a Manhattan plot style visualization for the effect of the Age covariate...
+    The next figures contain a Manhattan plot style visualisation for the effect of the Age covariate...
     """)
 
 

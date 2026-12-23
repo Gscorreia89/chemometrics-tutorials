@@ -142,7 +142,7 @@ def _(mo):
        ```
        Y_continuous = numpy.array([23.4, 24, 0.3, -1.23], dtype='float')
        ```
-    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labeled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
+    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labelled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
 
        In the example above, we used the *pandas* [Categorical](https://pandas.pydata.org/pandas-docs/stable/user_guide/categorical.html) datatype to handle the conversion of the original numerical values (1, 2) to the required (0, 1) labels. After converting a column to a `Categorical` datatype, the `.codes` attribute returns a vector with the same length of the original Y, but where each value is replaced by their integer (`int`) code. The correspondence between code and category can be inspected with the `categories` attribute. The order of the labels in `.codes` is the same as the order of the `categories` attribute (i.e. 0 is the first element in `categories`, 1 the second and so on).
        ```
@@ -201,7 +201,7 @@ def _(mo):
     mo.md(r"""
     ### Scaling options and preliminary model fitting
 
-    We will start by calculating a series of PCA models with 2 components, each with one of the 3 common scaling choices in chemometrics - mean centring (MC), Unit Variance (UV) and Pareto (Par) scaling. The choice of components to use in the modeling will be addressed properly in the next section.
+    We will start by calculating a series of PCA models with 2 components, each with one of the 3 common scaling choices in chemometrics - mean centring (MC), Unit Variance (UV) and Pareto (Par) scaling. The choice of components to use in the modelling will be addressed properly in the next section.
     """)
 
 
@@ -213,7 +213,7 @@ def _(ChemometricsScaler):
     # Unit-Variance (UV) scaling:
     scaling_object_uv = ChemometricsScaler(scale_power=1)
 
-    # Mean Centering (MC):
+    # Mean Centring (MC):
     scaling_object_mc = ChemometricsScaler(scale_power=0)
 
     # Pareto scaling (Par):
@@ -275,11 +275,11 @@ def _(mo):
 
 @app.cell
 def _(PCA_model_mc, plt):
-    # PCA score plot for the mean centered model
+    # PCA score plot for the mean centred model
     # To change a plot, create the matplotlib axes first and pass them with the ax argument
     _fig, _ax = plt.subplots()
     PCA_model_mc.plot_scores(comps=[0, 1], ax=_ax)
-    _ax.set_title('Mean centering', loc='left')
+    _ax.set_title('Mean centring', loc='left')
     plt.show()
 
 
@@ -323,7 +323,7 @@ def _(mo):
 
 @app.cell
 def _(PCA_model_mc, ppm):
-    # Plot of first principal component (component 0) loadings of mean centering model
+    # Plot of first principal component (component 0) loadings of mean centring model
     _ax = PCA_model_mc.plot_loadings(0, kind='nmr', xaxis=ppm)
 
 
@@ -351,7 +351,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Direct plots of the loading vectors can be hard to interpret, especially when using UV scaling. A better way to visualize these quantities is to back-scale them: with `back_scale=True` each loading is multiplied by the scaling factor of its variable, which recovers the shape of the spectra, while the colourscale still shows the correlation of each variable with the scores of the component.
+    Direct plots of the loading vectors can be hard to interpret, especially when using UV scaling. A better way to visualise these quantities is to back-scale them: with `back_scale=True` each loading is multiplied by the scaling factor of its variable, which recovers the shape of the spectra, while the colourscale still shows the correlation of each variable with the scores of the component.
 
     The second cell draws the interactive version of the same plot. Drag over a region of the spectrum to zoom into it (double-click to reset), and hover over the line to see the chemical shift, loading and correlation of each variable.
     """)
@@ -451,7 +451,7 @@ def _(mo):
     mo.md(r"""
     ### Outlier detection
 
-    PCA can be used to detect potential outliers, and screen samples where potential problems might have occurred during data acquisition. The main outlier detection tool is the Hotelling $T^{2}$ statistic, a multivariate generalization of the Student's t-distribution. The *plot_scores* function automatically draws a 95% confidence ellipse for $T^{2}$ in the score plot. Samples outside the ellipse are candidate outliers and warrant further investigation.
+    PCA can be used to detect potential outliers, and screen samples where potential problems might have occurred during data acquisition. The main outlier detection tool is the Hotelling $T^{2}$ statistic, a multivariate generalisation of the Student's t-distribution. The *plot_scores* function automatically draws a 95% confidence ellipse for $T^{2}$ in the score plot. Samples outside the ellipse are candidate outliers and warrant further investigation.
 
     **Note**: Bear in mind that outlier exclusion can affect the model performance, and therefore every outlier removed during analysis should be justified and always recorded.
     """)
@@ -480,7 +480,7 @@ def _(mo):
     mo.md(r"""
     The PCA score plot highlighted a set of candidate outliers, but using only the 2 principal components plotted instead of the full model with 7 components. There is a cluster of 5 outliers in component 1 and 2.
 
-    The *.outlier* function can be used to automatically obtain the indices for candidate outlying samples using all or only a set of selected components. This syntax can be used to obtain outliers matching any given visualization or alongside a single PC component, or to obtain an assessment of which samples are potential outliers using the whole model.
+    The *.outlier* function can be used to automatically obtain the indices for candidate outlying samples using all or only a set of selected components. This syntax can be used to obtain outliers matching any given visualisation or alongside a single PC component, or to obtain an assessment of which samples are potential outliers using the whole model.
 
     If using Hotelling T2, the significance level can be adjusted to control for the proportion of false positives in outlier detection.
     """)
@@ -536,13 +536,13 @@ def _(mo):
     Direct inspection of the loadings plot obtained from the UV scaled model is not very straightforward...
 
     Another way to investigate outliers is to use score values (from actual samples or artificially created) to generate reconstructed spectra. We can explore the PCA model space in this way, and compare spectra representative of any desired region of the score plot.
-    We backtransform the reconstructed samples obtained to the original dataspace (reverse the scaling and mean centering) for plotting and comparison.
+    We backtransform the reconstructed samples obtained to the original dataspace (reverse the scaling and mean centring) for plotting and comparison.
     """)
 
 
 @app.cell
 def _(PCA_model_uv_1, X, np, plt, ppm):
-    # Use the center of the model as control 
+    # Use the centre of the model as control 
     # The scores must be a matrix with one row per sample and one column per component
     model_center_sample = PCA_model_uv_1.inverse_transform(np.zeros((1, PCA_model_uv_1.ncomps)))
     # Reconstruct spectra from the 5 outliers in PC2
@@ -552,8 +552,8 @@ def _(PCA_model_uv_1, X, np, plt, ppm):
     # Reconstruct a spectrum for the "mean" of these outliers
     mean_outlier = PCA_model_uv_1.inverse_transform(out_scores.mean(axis=0, keepdims=True))
     plt.figure()
-    plt.plot(ppm, model_center_sample.T, 'b', label='Model center')
-    # "center" representative "normal" sample plotted in blue
+    plt.plot(ppm, model_center_sample.T, 'b', label='Model centre')
+    # "centre" representative "normal" sample plotted in blue
     plt.plot(ppm, outliers.T, 'r--', label=['Outliers (reconstructed)'] + [None] * (len(outlier_idx_1) - 1))
     # The outliers plotted in dashed red line
     plt.plot(ppm, mean_outlier.T, 'g', label='Mean outlier (reconstructed)')

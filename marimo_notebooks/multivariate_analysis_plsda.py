@@ -43,7 +43,7 @@ def _(mo):
 
     2) Model cross-validation and component selection: Describe model cross-validation, parameter selection and performance assessment, including permutation testing.
 
-    3) Model interpretation: Describe some of the available variable importance metrics for PLS-DA, and highlight which variables might be important for the discrimination. Compare the selected variables with the results of an univariate analysis (performed using the notebook **Univariate Analysis**)
+    3) Model interpretation: Describe some of the available variable importance metrics for PLS-DA, and highlight which variables might be important for the discrimination. Compare the selected variables with the results of a univariate analysis (performed using the notebook **Univariate Analysis**)
     """)
 
 
@@ -163,7 +163,7 @@ def _(mo):
        ```
        Y_continuous = numpy.array([23.4, 24, 0.3, -1.23], dtype='float')
        ```
-    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labeled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
+    To encode binary class labels, a *numpy.ndarray* of dtype `int`, with 0 and 1 as labels (e.g., 0 = Control, 1 = Case) must be used. The way in which classes are encoded will affect the model interpretation: the class labelled as 1 is used as the "positive/case" class by the *pyChemometrics* objects.
 
        In the example above, we used the *pandas* [Categorical](https://pandas.pydata.org/pandas-docs/stable/user_guide/categorical.html) datatype to handle the conversion of the original numerical values (1, 2) to the required (0, 1) labels. After converting a column to a `Categorical` datatype, the `.codes` attribute returns a vector with the same length of the original Y, but where each value is replaced by their integer (`int`) code. The correspondence between code and category can be inspected with the `categories` attribute. The order of the labels in `.codes` is the same as the order of the `categories` attribute (i.e. 0 is the first element in `categories`, 1 the second and so on).
        ```
@@ -199,7 +199,7 @@ def _(X, plt, ppm):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # PLS-DA modeling
+    # PLS-DA modelling
     """)
 
 
@@ -210,7 +210,7 @@ def _(mo):
 
     In this section we will fit a PLS-DA model to classify *C.elegans* samples based on their genotype, and assess the metabolic differences between *sod-2* mutants and the parent wild-type (N2).
 
-    As an example, we start by fitting a PLS-DA model with 2 components and with unit-variance (UV) scaling. The choice of components to use in the modeling will be addressed properly in the next section, the objective of this first section is to introduce the model syntax.
+    As an example, we start by fitting a PLS-DA model with 2 components and with unit-variance (UV) scaling. The choice of components to use in the modelling will be addressed properly in the next section, the objective of this first section is to introduce the model syntax.
     """)
 
 
@@ -256,8 +256,8 @@ def _(mo):
     mo.md(r"""
     PLS models perform dimensionality reduction in a manner similar to PCA. The main difference (besides the criteria in which the components are found) is that as well as the projections for the X matrix ($T$ scores) we also have projections for the Y matrix ($U$ scores).
 
-    Model visualization of PLS/PLS-DA models is typically performed by plotting the $T$ scores (X matrix scores).
-    The score plot gives an overview of the relationships between samples, their similarities and dissimilatrities within the model space.
+    Model visualisation of PLS/PLS-DA models is typically performed by plotting the $T$ scores (X matrix scores).
+    The score plot gives an overview of the relationships between samples, their similarities and dissimilarities within the model space.
 
     <br>
 
@@ -274,7 +274,7 @@ def _(Y1, pls_da):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The *plot_scores* methods from `ChemometricsPLS` and `ChemometricsPLSDA` objects share the same functionality as `ChemometricsPCA.plot_scores`. Score plot data points can be colored by levels of a continuous or discrete covariate by using the `color` argument (the type of covariate is recognised automatically), with its name given in `color_label`. The samples outside the Hotelling $T^{2}$ ellipse are marked with a circle and labeled with their index (row index of the data matrix **X**), or with the names given in the `labels` argument. To change the plot, for example its title, create the matplotlib axes first and pass them in the `ax` argument.
+    The *plot_scores* methods from `ChemometricsPLS` and `ChemometricsPLSDA` objects share the same functionality as `ChemometricsPCA.plot_scores`. Score plot data points can be coloured by levels of a continuous or discrete covariate by using the `color` argument (the type of covariate is recognised automatically), with its name given in `color_label`. The samples outside the Hotelling $T^{2}$ ellipse are marked with a circle and labelled with their index (row index of the data matrix **X**), or with the names given in the `labels` argument. To change the plot, for example its title, create the matplotlib axes first and pass them in the `ax` argument.
 
     The next cell draws the interactive version of the same plot, where hovering over a point shows the sample and its scores.
     """)
@@ -356,7 +356,7 @@ def _(mo):
 
     Ideally, we want to select enough components to predict as much of the variation in Y as possible using the data in X, while avoiding overfitting.
 
-    We apply a similar criterion as the one used with PCA: choosing as the number of components after which the $Q^{2}Y$ value reaches a plateau (less than 5% increase compared to previous number of components).
+    We apply a similar criterion to the one used with PCA: choosing the number of components after which the $Q^{2}Y$ value reaches a plateau (less than 5% increase compared to previous number of components).
 
     The methods used to select the number of components, *scree_plot* and *double_cross_validation*, belong to the PLS regression object, `ChemometricsPLS`. With 2 classes, a PLS-DA model is a PLS regression of the class labels (0 and 1): the scores, weights, loadings and $Q^{2}Y$ are exactly the same. We therefore create a `ChemometricsPLS` object with the same scaling to select the number of components, and return to the `ChemometricsPLSDA` object afterwards.
     """)
@@ -373,7 +373,7 @@ def _(ChemometricsPLS, X, Y1, scaling_object_uv):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Just like in the case of PCA, the $Q^{2}Y$ and other validation metrics obtained during K-Fold cross validation is sensitive to row permutation of the X and Y matrices. Another problem is that the $Q^{2}Y$ of the selected model is optimistic, because the same samples were used to choose the number of components and to assess the predictions.
+    Just like in the case of PCA, the $Q^{2}Y$ and other validation metrics obtained during K-Fold cross validation are sensitive to row permutation of the X and Y matrices. Another problem is that the $Q^{2}Y$ of the selected model is optimistic, because the same samples were used to choose the number of components and to assess the predictions.
 
     The *double_cross_validation* method addresses both, with a repeated double (nested) cross-validation. For each test set, the number of components is chosen using only the remaining samples (with an inner cross-validation and the same criterion as above), and the test set is then predicted with that number. This is repeated with different random splits of the samples. The suggestion is the number of components chosen most often, and the $Q^{2}Y$ reported is an estimate of the performance on new samples of the whole procedure, including the selection of the number of components.
 
@@ -506,11 +506,11 @@ def _(pls_da_1):
 def _(mo):
     mo.md(r"""
     ### Permutation Testing
-    A final and very important method for model validation is the permutation randomization test. In a permutation randomisation test, the model will be refitted and assessed multiple times, but each time with the Y randomly permuted to destroy any relationship between X & Y. This allows us to assess what sort of model we can get when there really is no relationship between the two data matrices, and calculate the likelihood of obtaining a model with predictive performance as good as the non-permuted model by chance alone.
+    A final and very important method for model validation is the permutation randomisation test. In a permutation randomisation test, the model will be refitted and assessed multiple times, but each time with the Y randomly permuted to destroy any relationship between X & Y. This allows us to assess what sort of model we can get when there really is no relationship between the two data matrices, and calculate the likelihood of obtaining a model with predictive performance as good as the non-permuted model by chance alone.
 
-    During this test, the number of components, scaling, type of cross-validation employed, and any other modeling choice is kept constant. In each randomization, the model is refitted, and the AUC, $Q^{2}Y$ or any other validation metric is recorded. This enables the generation of permuted null distributions for any parameter, which can be used to obtain an empirical *p-value* for their significance.
+    During this test, the number of components, scaling, type of cross-validation employed, and any other modelling choice is kept constant. In each randomisation, the model is refitted, and the AUC, $Q^{2}Y$ or any other validation metric is recorded. This enables the generation of permuted null distributions for any parameter, which can be used to obtain an empirical *p-value* for their significance.
 
-    **Note** Running the permutation test with a large number of permutation randomizations (for example, 1000) is expected to take a considerable ammount of time (approximately 30 mins on a laptop).
+    **Note** Running the permutation test with a large number of permutation randomisations (for example, 1000) is expected to take a considerable amount of time (approximately 30 mins on a laptop).
     """)
 
 
@@ -554,7 +554,7 @@ def _(mo):
 
     The main parameters to assess in terms of variable importance for the prediction of Y from X are the weights ($w$), the VIP metric and regression coefficients.
 
-    The values in a weight vector vary between -1 (strong negative-covariance) and 1 (strong covariance), with 0 meaning no association/covariance. The weight vector of the first component (which explains the most variation in Y) is the primary weight vector to analyze when interpreting the main variables of X associed with Y.
+    The values in a weight vector vary between -1 (strong negative-covariance) and 1 (strong covariance), with 0 meaning no association/covariance. The weight vector of the first component (which explains the most variation in Y) is the primary weight vector to analyse when interpreting the main variables of X associated with Y.
 
     The variable importance for prediction (VIP) metric is the square root of a sum of the squared weight values, weighted by the amount of variance of Y explained by each respective component. It provides a summary of the importance of a variable accounting for all weight vectors. VIPs are bounded between 0 (no effect) and infinity. Because it is calculated from the weights $w$, for PLS models with a single component these are directly proportional to the absolute value of the weights, $|w|$. The VIP metric has the disadvantage of pooling together $w$ vectors from components which contribute a very small magnitude to the model's $R^{2}Y$.
 
@@ -582,9 +582,9 @@ def _(pls_da_1, ppm):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Unfortunately, assessment of variable importance in PLS-DA/PLS multivariate models is not straightfoward, given the multiple choice of parameters and their different interpretation, especially in models with more than 1 PLS component. To obtain a ranking of variables from the data matrix X associated with Y, we recommend starting with the weights $w$ of the first component, which contributes the most to $R^{2}Y$.
+    Unfortunately, assessment of variable importance in PLS-DA/PLS multivariate models is not straightforward, given the multiple choice of parameters and their different interpretation, especially in models with more than 1 PLS component. To obtain a ranking of variables from the data matrix X associated with Y, we recommend starting with the weights $w$ of the first component, which contributes the most to $R^{2}Y$.
 
-    However, it must be mentioned that the weights of the first PLS component are equal to the normalized (so that the weight vector has norm equal to 1) vector of the univariate covariances estimated between each X column or variable, and the Y vector. This implies there is no advantage in using a PLS model and $w$ when compared to a series of univariate analyses for variable ranking and selection.
+    However, it must be mentioned that the weights of the first PLS component are equal to the normalised (so that the weight vector has norm equal to 1) vector of the univariate covariances estimated between each X column or variable, and the Y vector. This implies there is no advantage in using a PLS model and $w$ when compared to a series of univariate analyses for variable ranking and selection.
     """)
 
 
@@ -606,16 +606,16 @@ def _(mo):
     mo.md(r"""
     Another set of quantities which can be used to assess variable importance are the $\beta$ regression coefficients. However, as with other multivariate regression models, the final $\beta$ vector encodes information about the correlation structure of X and how it relates to Y, and the magnitude and sign of $\beta$ coefficient express how to derive a "good" prediction of Y using X. Taking the magnitude of each $\beta$ and using it to rank variables can be misleading.
 
-    This does not mean necessarily that PLS should only be used as a predictive "black box" regressor/classifier and model interpretation avoided altogether. The strength of PLS for exploratory data analysis and interpretation resides on the latent variable projections. The scores $T$ or $U$ can be plotted and associated with other metadata variables, or even correlated or regressed against them, and the corresponding loading $p$ can be visualized to assess the signals which make up the latent variable signature.
+    This does not mean necessarily that PLS should only be used as a predictive "black box" regressor/classifier and model interpretation avoided altogether. The strength of PLS for exploratory data analysis and interpretation resides on the latent variable projections. The scores $T$ or $U$ can be plotted and associated with other metadata variables, or even correlated or regressed against them, and the corresponding loading $p$ can be visualised to assess the signals which make up the latent variable signature.
     """)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    For example, if we inspect the scores plot for components 2 and 3 it becomes apparent that although we have not added information about the Age covariate to the model, the PLS component number 3 seems to be associated with it. This hints that this component is accounting for some of the variability related with Age to improve the prediction. The loadings of this component can then be used to visualize which regions of the spectrum are correlated.
+    For example, if we inspect the scores plot for components 2 and 3 it becomes apparent that although we have not added information about the Age covariate to the model, the PLS component number 3 seems to be associated with it. This hints that this component is accounting for some of the variability related with Age to improve the prediction. The loadings of this component can then be used to visualise which regions of the spectrum are correlated.
 
-    **Note**: We recommend refering to loadings $p$ and not weights $w$ when interpreting latent variable signatures, especially in PLS components after the 1st component.
+    **Note**: We recommend referring to loadings $p$ and not weights $w$ when interpreting latent variable signatures, especially in PLS components after the 1st component.
     """)
 
 
@@ -635,7 +635,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The orthogonal PLS modeling technique can be used to assist intepretation of PLS latent variables.
+    The orthogonal PLS modelling technique can be used to assist interpretation of PLS latent variables.
     After obtaining a reliable PLS model, we generate an Orthogonal PLS/PLS-DA model with the same number of components as the PLS model. In an orthogonal PLS model, the first component is called predictive, and the subsequent components "orthogonal" because they are uncorrelated to the response Y. Compared to the equivalent PLS model, Orthogonal PLS models shuffle away variation from the loading vector $p$ of the first component to subsequent components, which can aid in interpretation of the latent variables.
     """)
 
@@ -684,7 +684,7 @@ def _(Y2_1, orthogonal_pls_da):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The interpretation of the Orthogonal PLS score plorts model should be made using the predictive and orthogonal loading vectors ($p$) for all components. Only the weight vector $w$ for the predictive component should be evaluated.
+    The interpretation of the Orthogonal PLS model score plots should be made using the predictive and orthogonal loading vectors ($p$) for all components. Only the weight vector $w$ for the predictive component should be evaluated.
 
     In the *plot_loadings* method of the Orthogonal PLS objects, component 0 is the predictive component, and components 1, 2, ... are the orthogonal ones.
     """)
@@ -774,7 +774,7 @@ def _(permt, plt, ppm):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Both the regression coefficients and weights have a null distribution centered around 0. Conversely, for the loadings, the center of the distribution is shifted. Loadings encode information about the variance and covariance (with the latent variable score) of each variable, and their magnitude is harder to interpret in terms of importance for prediction. The permutation performed in this manner does not change the correlation between variables in X, and therefore is not adequate to obtain permuted null distributions of the loading parameters.
+    Both the regression coefficients and weights have a null distribution centred around 0. Conversely, for the loadings, the centre of the distribution is shifted. Loadings encode information about the variance and covariance (with the latent variable score) of each variable, and their magnitude is harder to interpret in terms of importance for prediction. The permutation performed in this manner does not change the correlation between variables in X, and therefore is not adequate to obtain permuted null distributions of the loading parameters.
     """)
 
 
@@ -842,7 +842,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The latent variable and dimensionality reduction provided by PLS/PLS-DA can be very usefull to visualize general trends in the data. However, interpreting which variables are important to the model and how they contribute for the explanation/separation between classes is not easy. We suggest complementing the inspection of multivariate model parameters with univariate analysis.
+    The latent variable and dimensionality reduction provided by PLS/PLS-DA can be very useful to visualise general trends in the data. However, interpreting which variables are important to the model and how they contribute to the explanation/separation between classes is not easy. We suggest complementing the inspection of multivariate model parameters with univariate analysis.
     """)
 
 
@@ -875,7 +875,7 @@ def _(data_dir, np, pds):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    We then plot the overlap between the PLS-DA classifer for Genotype and the results of an univariate analysis against genotype.
+    We then plot the overlap between the PLS-DA classifier for Genotype and the results of a univariate analysis against genotype.
     """)
 
 
