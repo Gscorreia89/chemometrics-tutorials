@@ -119,7 +119,7 @@ def _(data_dir, np, pds):
     Y = pds.read_csv(data_dir + "worm_yvars.csv",delimiter=',',dtype=None, header=None)
     ppm = np.loadtxt(data_dir + "ppm.csv",delimiter=',')
 
-    # Use pandas Categorical type to generate the dummy enconding of the Y vector (0 and 1) 
+    # Use pandas Categorical type to generate the dummy encoding of the Y vector (0 and 1) 
     Y1 = pds.Categorical(Y.iloc[:, 0]).codes
     Y2 = pds.Categorical(Y.iloc[:, 1]).codes
     return X, Y1, Y2, ppm
@@ -185,7 +185,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    In this tutorial we will fit a PCA model to explore the general trends in the dataset and assess if there are any potential outliers (cause by instrumental issues during data acquisition, for example). We start by describing the model syntax for fitting the PCA models.
+    In this tutorial we will fit a PCA model to explore the general trends in the dataset and assess if there are any potential outliers (caused by instrumental issues during data acquisition, for example). We start by describing the model syntax for fitting the PCA models.
     """)
 
 
@@ -269,7 +269,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    These plots show the effect that different scaling parameters have on the PCA scores. The scores plots are a usefull summary of the multivariate similarity between samples, and will be used to inspect the main trends in the data. The components are numbered from 0, as in the arrays with the scores and loadings: `comps=[0, 1]` selects the first and second principal components.
+    These plots show the effect that different scaling parameters have on the PCA scores. The scores plots are a useful summary of the multivariate similarity between samples, and will be used to inspect the main trends in the data. The components are numbered from 0, as in the arrays with the scores and loadings: `comps=[0, 1]` selects the first and second principal components.
     """)
 
 
@@ -313,7 +313,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    These plots show the effect that different scaling parameters have on the PCA loadings (also designated as $p$, when refering to a single loading vector or $P$ to the matrix containing the loading vectors for all components).
+    These plots show the effect that different scaling parameters have on the PCA loadings (also designated as $p$, when referring to a single loading vector or $P$ to the matrix containing the loading vectors for all components).
 
     Although different types of scaling can be used to investigate the structure of the dataset, each type of scaling results in different models, potentially with different interpretations. The *plot_scores* function automatically draws a 95% confidence Hotelling $T^{2}$ ellipse, and flags the points as potential outliers.
 
@@ -381,9 +381,9 @@ def _(mo):
     mo.md(r"""
     When generating a PCA model, the number of components is the main parameter that must be chosen.
 
-    Ideally, we want to select enough components to capture as much structured variation in the data as possible, but not so  many that random noise starts to be also incorporated in the PCA model.
+    Ideally, we want to select enough components to capture as much structured variation in the data as possible, but not so many that random noise starts to be also incorporated in the PCA model.
 
-    A sugestion to select the number of components is to use the $Q^{2}X$ measure, and pick the number of components after this metric reaches a plateau (e.g. less than 5% increase compared to previous number of components).
+    A suggestion to select the number of components is to use the $Q^{2}X$ measure, and pick the number of components after this metric reaches a plateau (e.g. less than 5% increase compared to previous number of components).
     """)
 
 
@@ -402,7 +402,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Note**: In an exploratory PCA analysis, the selection of the number of components is not as critical as in a PLS-DA model, and the user can simply select a set of components to explore the data and interactively adjust. Nevertheless, its still important to benchmark the cross-validated performance of the model, to avoid interpreting or infering biological conclusions from non-robust principal components.
+    **Note**: In an exploratory PCA analysis, the selection of the number of components is not as critical as in a PLS-DA model, and the user can simply select a set of components to explore the data and interactively adjust. Nevertheless, it's still important to benchmark the cross-validated performance of the model, to avoid interpreting or inferring biological conclusions from non-robust principal components.
     """)
 
 
@@ -414,14 +414,14 @@ def _(PCA_model_uv, X):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Refit the model for further exploration with the selected number of components.
+    Refit the model for further exploration with the selected number of components. Here we use 7 components, the number suggested by the scree plot: adding an 8th component increases $Q^{2}X$ by less than 5%. The suggested number can change slightly with the random division of the samples in the cross-validation.
     """)
 
 
 @app.cell
 def _(ChemometricsPCA, X, scaling_object_uv):
     # Create and fit the PCA model - UV scaling
-    PCA_model_uv_1 = ChemometricsPCA(ncomps=4, scaler=scaling_object_uv)
+    PCA_model_uv_1 = ChemometricsPCA(ncomps=7, scaler=scaling_object_uv)
     PCA_model_uv_1.fit(X)
     PCA_model_uv_1.cross_validation(X)
     return (PCA_model_uv_1,)
@@ -451,7 +451,7 @@ def _(mo):
     mo.md(r"""
     ### Outlier detection
 
-    PCA can be used to detect potential outliers, and screen samples where a potential problems might have occurred during data acquisition. The main outlier detection tool is the Hotelling $T^{2}$ statistic, a multivariate generalization of the Student's t-distribution. The *plot_scores* function automatically draws a 95% confidence ellipse for $T^{2}$ in the score plot. Samples outside the ellipse are candidate outliers and warrant further investigation.
+    PCA can be used to detect potential outliers, and screen samples where potential problems might have occurred during data acquisition. The main outlier detection tool is the Hotelling $T^{2}$ statistic, a multivariate generalization of the Student's t-distribution. The *plot_scores* function automatically draws a 95% confidence ellipse for $T^{2}$ in the score plot. Samples outside the ellipse are candidate outliers and warrant further investigation.
 
     **Note**: Bear in mind that outlier exclusion can affect the model performance, and therefore every outlier removed during analysis should be justified and always recorded.
     """)
@@ -478,9 +478,9 @@ def _(PCA_model_uv_1):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The PCA score plot highlighted a set of candidate outliers, but using only the 2 principal components plotted instead of the full model with 4 components. There is a cluster of 5 outliers in component 1 and 2.
+    The PCA score plot highlighted a set of candidate outliers, but using only the 2 principal components plotted instead of the full model with 7 components. There is a cluster of 5 outliers in component 1 and 2.
 
-    The *.outlier* function can be used to automatically obtain the indices for candidate outlying samples using all or only a set of selected components. This synthax can be used to obtain outliers matching any given visualization or alongside a single PC component, or to obtain an assessment of which samples are potential outliers using the whole model.
+    The *.outlier* function can be used to automatically obtain the indices for candidate outlying samples using all or only a set of selected components. This syntax can be used to obtain outliers matching any given visualization or alongside a single PC component, or to obtain an assessment of which samples are potential outliers using the whole model.
 
     If using Hotelling T2, the significance level can be adjusted to control for the proportion of false positives in outlier detection.
     """)
@@ -489,7 +489,7 @@ def _(mo):
 @app.cell
 def _(PCA_model_uv_1, X):
     outlier_idx = PCA_model_uv_1.outlier(X)
-    print('Outliers for the full 4 component model : {0}'.format(outlier_idx))
+    print('Outliers for the full 7 component model : {0}'.format(outlier_idx))
     outlier_idx = PCA_model_uv_1.outlier(X, comps=[1])
     print('Outliers for the 2nd principal component : {0}'.format(outlier_idx))
     return (outlier_idx,)
@@ -507,9 +507,14 @@ def _(mo):
 def _(X, np, outlier_idx, plt, ppm):
     # plot the mean spectrum calculated from the raw data (blue) and the outlying spectra (red)
     plt.figure()
-    plt.plot(ppm, X[outlier_idx, :].T, 'r')
-    plt.plot(ppm, np.mean(X, axis=0), 'b')
+    # Only the first outlier is given a label, to have a single legend entry for all of them
+    plt.plot(ppm, X[outlier_idx, :].T, 'r', label=['Outliers'] + [None] * (len(outlier_idx) - 1))
+    plt.plot(ppm, np.mean(X, axis=0), 'b', label='Mean spectrum')
+    plt.title("Outlying spectra and mean spectrum")
+    plt.xlabel(r"$\delta$ppm")
+    plt.ylabel("Intensity")
     plt.gca().invert_xaxis()
+    plt.legend()
     plt.show()
 
 
@@ -539,7 +544,7 @@ def _(mo):
 def _(PCA_model_uv_1, X, np, plt, ppm):
     # Use the center of the model as control 
     # The scores must be a matrix with one row per sample and one column per component
-    model_center_sample = PCA_model_uv_1.inverse_transform(np.zeros((1, 4)))
+    model_center_sample = PCA_model_uv_1.inverse_transform(np.zeros((1, PCA_model_uv_1.ncomps)))
     # Reconstruct spectra from the 5 outliers in PC2
     outlier_idx_1 = PCA_model_uv_1.outlier(X, comps=[1])
     out_scores = PCA_model_uv_1.scores[outlier_idx_1, :]
@@ -547,13 +552,17 @@ def _(PCA_model_uv_1, X, np, plt, ppm):
     # Reconstruct a spectrum for the "mean" of these outliers
     mean_outlier = PCA_model_uv_1.inverse_transform(out_scores.mean(axis=0, keepdims=True))
     plt.figure()
-    plt.plot(ppm, model_center_sample.T, 'b')
+    plt.plot(ppm, model_center_sample.T, 'b', label='Model center')
     # "center" representative "normal" sample plotted in blue
-    plt.plot(ppm, outliers.T, 'r--')
+    plt.plot(ppm, outliers.T, 'r--', label=['Outliers (reconstructed)'] + [None] * (len(outlier_idx_1) - 1))
     # The outliers plotted in dashed red line
-    plt.plot(ppm, mean_outlier.T, 'g')
+    plt.plot(ppm, mean_outlier.T, 'g', label='Mean outlier (reconstructed)')
     # The mean outlier plotted in green
+    plt.title('Spectra reconstructed from the PCA model')
+    plt.xlabel('$\\delta$ppm')
+    plt.ylabel('Intensity')
     plt.gca().invert_xaxis()
+    plt.legend()
     plt.show()
 
 
@@ -570,7 +579,7 @@ def _(mo):
     Another useful measure for outlier detection is the DmodX (Distance to model X) measure. It is calculated based on the model residuals, and can be used to screen for samples which are poorly modelled by the PCA model.
     A DmodX plot shows the DmodX value for each sample. Higher values mean more unexplained variation (residual) for that particular sample. An exclusion criterion is delineated by using the F-statistic to discern if each sample seems to have a higher amount of unexplained variation than overall in the population of samples modelled.
 
-    The DmodX outliers are more useful to decide wether or not a sample should is overall well "explained" by the model. In this case we have quite a few samples above the critical line, but only 4 which seem to be strongly outlying in DmodX.
+    The DmodX outliers are more useful to decide whether or not a sample is overall well "explained" by the model. In this case we have quite a few samples above the critical line, but only 5 which seem to be strongly outlying in DmodX (values of approximately 2 or higher).
 
     It is expected that in a variable biological population many observations will contain features not incorporated in a multivariate model fitted on the entire dataset. Adding more principal components could in theory add the residual variability not modelled which is responsible for the DmodX values. In this particular instance we do not take any decision based on the DmodX metric.
     """)
@@ -594,7 +603,7 @@ def _(mo):
     mo.md(r"""
     ## Model interpretation
 
-    We now refit the model without the outliers, and re-assess the findings. The *outlier* method returns the indexes of outlying obersavtions. In the next cell we call it with the *comps* argument = [1], to estimate outliers in the 2nd Principal Component.
+    We now refit the model without the outliers, and re-assess the findings. The *outlier* method returns the indexes of outlying observations. In the next cell we call it with the *comps* argument = [1], to estimate outliers in the 2nd Principal Component.
     """)
 
 
@@ -612,14 +621,14 @@ def _(PCA_model_uv_1, X, Y1, Y2, np):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    After removing outliers, it is recommened to re-assess the model performance using cross validation, and to check whether a model with the same number of components as chosen before is still reliable.
+    After removing outliers, it is recommended to re-assess the model performance using cross validation, and to check whether a model with the same number of components as chosen before is still reliable.
     """)
 
 
 @app.cell
 def _(ChemometricsPCA, X_rem, scaling_object_uv):
     # Create and fit the PCA model - UV scaling
-    PCA_model_uv_2 = ChemometricsPCA(ncomps=7, scaler=scaling_object_uv)
+    PCA_model_uv_2 = ChemometricsPCA(ncomps=6, scaler=scaling_object_uv)
     PCA_model_uv_2.fit(X_rem)
     PCA_model_uv_2.scree_plot(X_rem, total_comps=10)
     return (PCA_model_uv_2,)
@@ -639,7 +648,7 @@ def _(PCA_model_uv_2, X_rem):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Applying similar criteria as before, we now refit a PCA model with a total of 7 components.
+    Applying the same criterion as before, the scree plot now suggests 6 components, which is the number used in the model fitted above. We use this model in the rest of the notebook.
     """)
 
 
@@ -700,11 +709,11 @@ def _(PCA_model_uv_2, Y1_rem):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    #### PCA is a very usefull exploratory data analysis tool, especially valuable to visualise the main trends in complex multivariate datasets. It can be very usefull for outlier detection and for preliminary data quality assessement and presence of batch or run-order effects.
+    #### PCA is a very useful exploratory data analysis tool, especially valuable to visualise the main trends in complex multivariate datasets. It can be very useful for outlier detection and for preliminary data quality assessment and presence of batch or run-order effects.
 
     **Note**: Always investigate as thoroughly as possible why an observation is an outlier, and record all samples that were excluded from an analysis.
 
-    Although it can also be used to investigate biological differences, supervised methods are more apropriate for that purpose, because they can specifically measure the "strength" and effect size of metabolome/phenotype associations.
+    Although it can also be used to investigate biological differences, supervised methods are more appropriate for that purpose, because they can specifically measure the "strength" and effect size of metabolome/phenotype associations.
 
     In the next notebook, *Multivariate Analysis - PLS-DA* we will use a supervised model to explicitly investigate metabolic profile differences according to genotype or age, and discuss PLS-DA model interpretation.
     """)

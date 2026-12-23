@@ -121,7 +121,7 @@ def _(data_dir, np, pds):
     Y = pds.read_csv(data_dir + "worm_yvars.csv",delimiter=',',dtype=None, header=None)
     ppm = np.genfromtxt(data_dir + "ppm.csv", delimiter=',', dtype=None)
 
-    # Use pandas Categorical type to generate the dummy enconding of the Y vector (0 and 1) 
+    # Use pandas Categorical type to generate the dummy encoding of the Y vector (0 and 1) 
     Y1 = pds.Categorical(Y.iloc[:, 0]).codes
     Y2 = pds.Categorical(Y.iloc[:, 1]).codes
 
@@ -239,7 +239,7 @@ def _(mo):
 
     Here we will demonstrate and use the Probabilistic Quotient Normalisation ([Dieterle et al. 2006](https://www.ncbi.nlm.nih.gov/pubmed/16808434)) method.
 
-    The PQN algorithm requires the selection of reference spectrum. A robust default choice is to select the median or mean spectrum as normalisation reference.
+    The PQN algorithm requires the selection of a reference spectrum. A robust default choice is to select the median or mean spectrum as normalisation reference.
     """)
 
 
@@ -285,7 +285,7 @@ def _(mo):
 
 @app.cell
 def _(X, median_spectra, np):
-    # Calculate the ratio to the reference per variable for all spectrum, to obtain a matrix of "fold changes"
+    # Calculate the ratio to the reference per variable for all spectra, to obtain a matrix of "fold changes"
     foldChangeMatrix = X / median_spectra[None, :]
 
     # Estimate the median fold change per row (spectrum), which is the PQN normalisation coefficient. 
@@ -403,7 +403,7 @@ def _(mo):
 
     The choice of scaling is an important parameter choice when modelling the data with PCA and PLS regression algorithms. The scaling parameter impacts on the predictive performance of the model, the trends recovered from the data and model interpretation (i.e., loading vectors).
 
-    Scaling consists in dividing each variable (column of the data matrix) by a constant value. Variables with a higher intensity tend to have a higher variance. Since PCA and PLS maximize the recovery of variance and covariance, on non-scaled datasets the model will be biased towards features with higher signal intensity. Biologically, it is more reasonable to ensure all variables should be be given equal weight independent of their signal intensity. Scaling the data matrix can remove this bias and enhance recovery of important trends from lower intensity signals.
+    Scaling consists in dividing each variable (column of the data matrix) by a constant value. Variables with a higher intensity tend to have a higher variance. Since PCA and PLS maximize the recovery of variance and covariance, on non-scaled datasets the model will be biased towards features with higher signal intensity. Biologically, it is more reasonable to ensure all variables should be given equal weight independent of their signal intensity. Scaling the data matrix can remove this bias and enhance recovery of important trends from lower intensity signals.
 
     For more information about data scaling and transformation in metabolomics, we recommend [Berg et al. 2006](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1534033/)
 
@@ -519,7 +519,7 @@ def _(mo):
     mo.md(r"""
     ### 4) Logarithmic and square root transformation
 
-    Another option is apply non-linear transformations to the data matrix, such as the logarithmic transform and the square-root transformation.
+    Another option is to apply non-linear transformations to the data matrix, such as the logarithmic transform and the square-root transformation.
 
     Log-transformation is a non-linear transformation, which has the advantage of removing the effect of heteroskedasticity between and within variables, when the coefficient of variation of the methods is constant (variance increasing with the mean). The scaling effect it has on variables is somewhat similar to Pareto scaling. They are also recommended for univariate analysis.
     The logarithm is not defined for zero or negative values, and the square root is not defined for negative values. NMR spectra contain negative values (noise around the baseline), so we first add an offset to the data. The size of the offset matters: it should be of the same order of magnitude as the values in the data. With an offset which is much larger than the data (for example 1, when the intensities are of the order of 0.001), the logarithm is practically a linear function of the data and the transformation has no effect. Here the offset is twice the absolute value of the minimum of the dataset for the logarithm, and the absolute value of the minimum for the square root. Any offset or other transformation should be carefully recorded.
