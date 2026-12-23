@@ -140,7 +140,7 @@ def _(data_dir, np, pds):
     Y = pds.read_csv(data_dir + "worm_yvars.csv",delimiter=',',dtype=None, header=None)
     ppm = np.loadtxt(data_dir + "ppm.csv",delimiter=',')
 
-    # Use pandas Categorical type to generate the dummy enconding of the Y vector (0 and 1) 
+    # Use pandas Categorical type to generate the dummy encoding of the Y vector (0 and 1) 
     Y1 = pds.Categorical(Y.iloc[:, 0]).codes
     Y2 = pds.Categorical(Y.iloc[:, 1]).codes
     return X, Y1, Y2, ppm
@@ -556,7 +556,7 @@ def _(mo):
 
     The values in a weight vector vary between -1 (strong negative-covariance) and 1 (strong covariance), with 0 meaning no association/covariance. The weight vector of the first component (which explains the most variation in Y) is the primary weight vector to analyze when interpreting the main variables of X associed with Y.
 
-    The variable importance for prediction (VIP) metric is a sum (weighted by the ammount of variance of Y explained by each respective component) of the squared weight values. It provides a summary of the importance of a variable accounting for all weight vectors. VIPs are bounded between 0 (no effect) and infinity. Because it is calculated from the weights $w$, for PLS models with a single component these are directly proportional to the $w^{2}$. The VIP metric has the disadvantage of pooling together $w$ vectors from components which contribute a very small magnitude to the model's $R^{2}Y$.
+    The variable importance for prediction (VIP) metric is the square root of a sum of the squared weight values, weighted by the amount of variance of Y explained by each respective component. It provides a summary of the importance of a variable accounting for all weight vectors. VIPs are bounded between 0 (no effect) and infinity. Because it is calculated from the weights $w$, for PLS models with a single component these are directly proportional to the absolute value of the weights, $|w|$. The VIP metric has the disadvantage of pooling together $w$ vectors from components which contribute a very small magnitude to the model's $R^{2}Y$.
 
     The regression coefficients ($\beta$) have a similar interpretation as regression coefficients in a multivariate/multiple linear regression.
 
@@ -643,7 +643,7 @@ def _(mo):
 @app.cell
 def _(ChemometricsOrthogonalPLSDA, X_1, Y1_1, scaling_object_uv):
     # Generate an Orthogonal PLS-DA version of the PLS-DA model fitted
-    orthogonal_pls_da = ChemometricsOrthogonalPLSDA(ncomps=5, xscaler=scaling_object_uv)
+    orthogonal_pls_da = ChemometricsOrthogonalPLSDA(ncomps=4, xscaler=scaling_object_uv)
     orthogonal_pls_da.fit(X_1, Y1_1)
     return (orthogonal_pls_da,)
 
@@ -651,7 +651,7 @@ def _(ChemometricsOrthogonalPLSDA, X_1, Y1_1, scaling_object_uv):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The Orthogonal PLS model we just fitted has 1 predictive component and 4 orthogonal components. The predictive component encodes the information in X directly associated with Y.
+    The Orthogonal PLS model we just fitted has 1 predictive component and 3 orthogonal components. The predictive component encodes the information in X directly associated with Y.
     The orthogonal components can be investigated and associated with other known covariates, to assist in understanding the sources of variation that the PLS model/Orthogonal PLS model is "learning" from the data to improve the prediction of Y (measured by the $R^{2}Y$)
 
     In the following plot, we investigate the scores on the predictive ($T_{pred}$) and first orthogonal component ($T_{ortho[1]}$), coloured by genotype.
@@ -722,11 +722,15 @@ def _(permt, plt, ppm):
     plt.figure()
     plt.hist(permt[0]['Weights_w'][:, 3000, 0], 100)
     plt.title(r"Permuted null distribution for weights (w), component 1, {0} $\delta$ppm".format(ppm[3000]))
+    plt.xlabel("Weight (w)")
+    plt.ylabel("Number of permutations")
     plt.show()
 
     plt.figure()
     plt.hist(permt[0]['Weights_w'][:, 10, 0], 100)
     plt.title(r"Permuted null distribution for weights (w), component 1, {0} $\delta$ppm".format(ppm[10]))
+    plt.xlabel("Weight (w)")
+    plt.ylabel("Number of permutations")
     plt.show()
 
 
@@ -737,11 +741,15 @@ def _(permt, plt, ppm):
     plt.figure()
     plt.hist(permt[0]['Loadings_p'][:, 3000, 0], 100)
     plt.title(r"Permuted null distribution for loadings (p), component 1, {0} $\delta$ppm".format(ppm[3000]))
+    plt.xlabel("Loading (p)")
+    plt.ylabel("Number of permutations")
     plt.show()
 
     plt.figure()
     plt.hist(permt[0]['Loadings_p'][:, 10, 0], 100)
     plt.title(r"Permuted null distribution for loadings (p), component 1, {0} $\delta$ppm".format(ppm[10]))
+    plt.xlabel("Loading (p)")
+    plt.ylabel("Number of permutations")
     plt.show()
 
 
@@ -751,11 +759,15 @@ def _(permt, plt, ppm):
     plt.figure()
     plt.hist(permt[0]["Beta"][:, 3000], 100)
     plt.title(r"Permuted null distribution for $\beta$, {0} $\delta$ppm".format(ppm[3000]))
+    plt.xlabel(r"Regression coefficient ($\beta$)")
+    plt.ylabel("Number of permutations")
     plt.show()
 
     plt.figure()
     plt.hist(permt[0]['Beta'][:, 10], 100)
     plt.title(r"Permuted null distribution for $\beta$, {0} $\delta$ppm".format(ppm[10]))
+    plt.xlabel(r"Regression coefficient ($\beta$)")
+    plt.ylabel("Number of permutations")
     plt.show()
 
 
@@ -792,12 +804,16 @@ def _(beta_pvals, plt, w_pvals):
     plt.title(r"p-value distribution for the regression coefficients $\beta$ ")
     z = plt.hist(beta_pvals, bins=100, alpha=0.8)
     plt.axvline(x=0.05, ymin=0, ymax=max(z[0]), color='r', linestyle='--') 
+    plt.xlabel("Permutation p-value")
+    plt.ylabel("Number of variables")
     plt.show()
 
     plt.figure()
     plt.title(r"p-value distribution for the weights corresponding to the first component")
     z = plt.hist(w_pvals, bins=100, alpha=0.8)
     plt.axvline(x=0.05, ymin=0, ymax=max(z[0]), color='r', linestyle='--') 
+    plt.xlabel("Permutation p-value")
+    plt.ylabel("Number of variables")
     plt.show()
 
 
@@ -882,6 +898,8 @@ def _(X_1, common_idx, pls_idx, plt, ppm, reg_idx):
     plt.scatter(ppm[reg_idx], X_1.mean(axis=0)[reg_idx], c='red', s=30)
     plt.scatter(ppm[pls_idx], X_1.mean(axis=0)[pls_idx], c='orange', s=30)
     plt.scatter(ppm[common_idx], X_1.mean(axis=0)[common_idx], c='green', s=30)
+    plt.xlabel('$\\delta$ppm')
+    plt.ylabel('Intensity')
     plt.gca().invert_xaxis()
     plt.legend(['Mean Spectrum', 'Linear regression only', 'PLS only', 'Both'])
     plt.show()

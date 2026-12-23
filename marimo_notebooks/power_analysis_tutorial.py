@@ -139,7 +139,7 @@ def _(data_dir, np, pds):
     Y = pds.read_csv(data_dir + "worm_yvars.csv",delimiter=',',dtype=None, header=None)
     ppm = np.loadtxt(data_dir + "ppm.csv",delimiter=',')
 
-    # Use pandas Categorical type to generate the dummy enconding of the Y vector (0 and 1) 
+    # Use pandas Categorical type to generate the dummy encoding of the Y vector (0 and 1) 
     Y1 = pds.Categorical(Y.iloc[:, 0]).codes
     Y2 = pds.Categorical(Y.iloc[:, 1]).codes
     return X, Y1, Y2, ppm

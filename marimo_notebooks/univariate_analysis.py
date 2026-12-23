@@ -126,7 +126,7 @@ def _(data_dir, np, pds):
     Y = pds.read_csv(data_dir + "worm_yvars.csv", delimiter=',', header=None)
     ppm = np.loadtxt(data_dir + "ppm.csv",delimiter=',')
 
-    # Use pandas Categorical type to generate the dummy enconding of the Y vector (0 and 1) 
+    # Use pandas Categorical type to generate the dummy encoding of the Y vector (0 and 1) 
     Y1 = pds.Categorical(Y.iloc[:, 0]).codes
     Y2 = pds.Categorical(Y.iloc[:, 1]).codes
     return X, Y1, Y2, ppm
@@ -291,8 +291,8 @@ def _(dataset, np, smf):
     # Generate lists to store the results for each varable. 
     pval_gen = list()
     pval_age = list()
-    # beta_gen = the values for the regression coefficient associated with age
-    # pval_gen = the p-value for the t-test
+    # beta_gen = the values for the genotype regression coefficients
+    # pval_gen = the p-values for the genotype regression coefficient
     # beta_age = the values for the age regression coefficients 
     # pval_age = the p-values for the age regression coefficient 
     beta_gen = list()
@@ -762,7 +762,7 @@ def _(beta_age, go, np, p_age_byadj, ppm):
         # Significance threshold lines
         fig.add_hline(y=-np.log10(sig), line_dash='dash', line_color='grey')
         fig.add_hline(y=np.log10(sig), line_dash='dash', line_color='grey')
-        fig.update_layout(title=title, xaxis_title='ppm', yaxis_title='Sign(beta) x -log10 q-value',
+        fig.update_layout(template='plotly_white', title=title, xaxis_title='ppm', yaxis_title='Sign(beta) x -log10 q-value',
                           xaxis_autorange='reversed')
         return fig
 
@@ -810,7 +810,7 @@ def _(mo):
 def _(X_1, Y1_1, Y2_1, np, p_age_byadj, p_gen_byadj, p_int_byadj, plt, ppm):
     top_variables = {'Genotype': np.argmin(p_gen_byadj), 'Age': np.argmin(p_age_byadj), 'Genotype $\\times$ age': np.argmin(p_int_byadj)}
     groups = [(0, 0), (1, 0), (0, 1), (1, 1)]
-    group_labels = ['0 / 0', '1 / 0', '0 / 1', '1 / 1']
+    group_labels = ['Wild-type\nL2', 'sod-2\nL2', 'Wild-type\nL4', 'sod-2\nL4']
     group_colors = ['tab:blue', 'tab:orange', 'tab:blue', 'tab:orange']
     _rng = np.random.default_rng(seed=0)
     _fig, axes = plt.subplots(1, 3, figsize=(12, 4))
@@ -822,7 +822,7 @@ def _(X_1, Y1_1, Y2_1, np, p_age_byadj, p_gen_byadj, p_int_byadj, plt, ppm):
         _ax.set_xticks(range(1, 5))
         _ax.set_xticklabels(group_labels)
         _ax.set_title('{0}\n{1:.4f} ppm'.format(effect, ppm[variable]), loc='left')
-        _ax.set_xlabel('Genotype / Age')
+        _ax.set_xlabel('Genotype and age')
         _ax.set_ylabel('Intensity')
     _fig.tight_layout()
     plt.show()
