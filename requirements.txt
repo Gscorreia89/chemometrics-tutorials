@@ -1,12 +1,13 @@
-cycler>=0.10.0
-iPython>=6.3.1
-matplotlib>=2.2.2
-networkx>=2.1
-numpy>=1.14.2
-pandas>=0.23.0
-plotly>=3.1.1
-scikit-learn>=0.19.1
-scipy>=1.1.0
-seaborn>=0.8.1
-setuptools>=39.1.0
-statsmodels>=0.9.0
+# Requires Python 3.12 or later (needed by pyChemometrics 0.14)
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2.3
+matplotlib>=3.9
+seaborn>=0.13.2
+scikit-learn>=1.8
+statsmodels>=0.14
+plotly>=6
+notebook>=7
+pyChemometrics>=0.14
+# Only used by the Power Analysis notebook. Not on PyPI: installed from its GitHub repository
+power-simulator @ git+https://github.com/Gscorreia89/power-analysis-simulations.git
